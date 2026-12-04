@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureChat PGP</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #091426;
+            color: #edf3ff;
+        }
+
+        header {
+            height: 70px;
+            padding: 0 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #10213b;
+            border-bottom: 1px solid #263d5d;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .brand span { color: #54adff; }
+
+        .account {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            color: #b8c8df;
+        }
+
+        a {
+            color: #56b5ff;
+            text-decoration: none;
+        }
+
+        .logout {
+            padding: 9px 14px;
+            background: #243c5d;
+            border-radius: 8px;
+        }
+
+        main {
+            max-width: 1050px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            margin-bottom: 28px;
+        }
+
+        .welcome h1 { margin-bottom: 8px; }
+
+        .welcome p { color: #9eb1cc; }
+
+        .panel {
+            padding: 25px;
+            background: #10213b;
+            border: 1px solid #263d5d;
+            border-radius: 15px;
+        }
+
+        .panel h2 { margin-top: 0; }
+
+        .search {
+            width: 100%;
+            padding: 13px;
+            margin: 12px 0 20px;
+            border: 1px solid #385477;
+            border-radius: 9px;
+            background: #09182d;
+            color: white;
+            outline: none;
+        }
+
+        .user {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 17px;
+            margin-bottom: 12px;
+            background: #172d4a;
+            border-radius: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .avatar {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #245b91;
+            font-size: 21px;
+        }
+
+        .username { font-weight: bold; }
+
+        .status {
+            color: #75d6a3;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .chat-button {
+            padding: 10px 17px;
+            border-radius: 8px;
+            background: #2588ed;
+            color: white;
+        }
+
+        .empty {
+            padding: 35px 10px;
+            text-align: center;
+            color: #9eb1cc;
+        }
+
+        .security {
+            margin-top: 25px;
+            padding: 18px;
+            background: #102b31;
+            border: 1px solid #24604d;
+            border-radius: 10px;
+            color: #9ce4bd;
+            line-height: 1.7;
+        }
+
+        .flash {
+            padding: 12px;
+            margin-bottom: 15px;
+            background: #493b22;
+            color: #ffda8a;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">🔐 SecureChat <span>PGP</span></div>
+
+    <div class="account">
+        <span>{{ username }}</span>
+        <a class="logout" href="{{ url_for('logout') }}">Đăng xuất</a>
+    </div>
+</header>
+
+<main>
+
+    <section class="welcome">
+        <h1>Xin chào, {{ username }} 👋</h1>
+        <p>Chọn một người dùng để bắt đầu cuộc trò chuyện bảo mật.</p>
+    </section>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <section class="panel">
+
+        <h2>Danh sách người dùng</h2>
+
+        <input
+            class="search"
+            id="search"
+            type="text"
+            placeholder="Tìm kiếm tài khoản..."
+        >
+
+        <div id="user-list">
+
+            {% for user in users %}
+                <div class="user">
+
+                    <div class="user-info">
+                        <div class="avatar">👤</div>
+
+                        <div>
+                            <div class="username">{{ user.username }}</div>
+                            <div class="status">🔒 Có khóa RSA công khai</div>
+                        </div>
+                    </div>
+
+                    <a
+                        class="chat-button"
+                        href="{{ url_for('conversation', receiver_id=user.id) }}"
+                    >
+                        Nhắn tin
+                    </a>
+
+                </div>
+            {% else %}
+                <div class="empty">
+                    Chưa có người dùng khác.<br>
+                    Hãy tạo thêm tài khoản để thử nghiệm trò chuyện.
+                </div>
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <div class="security">
+        🔐 Hệ thống sử dụng AES-128 CBC, RSA-2048, RSA-PSS,
+        SHA-256 và HMAC-SHA256.
+    </div>
+
+</main>
+
+<script>
+    const search = document.getElementById("search");
+
+    search.addEventListener("input", function () {
+        const keyword = this.value.toLowerCase();
+
+        document.querySelectorAll(".user").forEach(function (item) {
+            const username = item.querySelector(".username")
+                .textContent.toLowerCase();
+
+            item.style.display = username.includes(keyword)
+                ? "flex"
+                : "none";
+        });
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký | SecureChat PGP</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            color: #eaf0ff;
+            background: linear-gradient(135deg, #071326, #142b4d);
+        }
+
+        .register-box {
+            width: 100%;
+            max-width: 440px;
+            padding: 38px;
+            background: #10213b;
+            border: 1px solid #29466b;
+            border-radius: 18px;
+            box-shadow: 0 20px 60px #0006;
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 42px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 8px;
+            font-size: 27px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #9fb2cf;
+            margin-bottom: 28px;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            margin: 17px 0 8px;
+            color: #cbd8eb;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #385477;
+            border-radius: 9px;
+            background: #09182d;
+            color: white;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #48a8ff;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: #2588ed;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1474d4;
+        }
+
+        .message {
+            padding: 11px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            background: #493b22;
+            color: #ffda8a;
+            font-size: 14px;
+        }
+
+        .login {
+            text-align: center;
+            margin-top: 23px;
+            color: #aebed4;
+        }
+
+        a {
+            color: #55b5ff;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .security {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 12px;
+            color: #7891b1;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="register-box">
+
+        <div class="logo">🔐</div>
+
+        <h1>Tạo tài khoản</h1>
+
+        <p class="subtitle">
+            Tham gia SecureChat PGP và bắt đầu trò chuyện bảo mật
+        </p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label for="username">Tên tài khoản</label>
+
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Ví dụ: nguyenvana"
+                minlength="3"
+                maxlength="30"
+                required
+                autocomplete="username"
+            >
+
+            <label for="password">Mật khẩu</label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Tối thiểu 8 ký tự"
+                minlength="8"
+                required
+                autocomplete="new-password"
+            >
+
+            <label for="confirm_password">Xác nhận mật khẩu</label>
+
+            <input
+                type="password"
+                id="confirm_password"
+                name="confirm_password"
+                placeholder="Nhập lại mật khẩu"
+                minlength="8"
+                required
+                autocomplete="new-password"
+            >
+
+            <button type="submit">
+                TẠO TÀI KHOẢN
+            </button>
+
+        </form>
+
+        <div class="login">
+            Đã có tài khoản?
+            <a href="{{ url_for('login') }}">Đăng nhập</a>
+        </div>
+
+        <div class="security">
+            RSA-2048 · AES-128 CBC · SHA-256<br>
+            Khóa RSA được tạo riêng cho từng tài khoản
+        </div>
+
+    </main>
+
+    <script>
+        document.querySelector("form").addEventListener("submit", function(event) {
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirm_password").value;
+
+            if (password !== confirmPassword) {
+                event.preventDefault();
+                alert("Mật khẩu xác nhận không khớp!");
+            }
+        });
+    </script>
+
+</body>
+</html>
