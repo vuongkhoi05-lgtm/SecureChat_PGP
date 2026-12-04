@@ -677,7 +677,7 @@ def conversation(receiver_id):
 # 12. KHỞI CHẠY ỨNG DỤNG
 # ============================================================
 
-i# Khởi tạo database khi ứng dụng được nạp
+# Khởi tạo database khi ứng dụng được nạp
 init_db()
 
 if __name__ == "__main__":
