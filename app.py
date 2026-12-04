@@ -677,10 +677,10 @@ def conversation(receiver_id):
 # 12. KHỞI CHẠY ỨNG DỤNG
 # ============================================================
 
+i# Khởi tạo database khi ứng dụng được nạp
+init_db()
+
 if __name__ == "__main__":
-
-    init_db()
-
     app.run(
         host="127.0.0.1",
         port=5000,
